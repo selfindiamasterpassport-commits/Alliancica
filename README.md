@@ -4,7 +4,7 @@
 
 Built for everyday browsing with a clean interface, flexible tab layouts, built-in privacy controls, and a customizable look. Alliancica ships as a self-contained application with its own profile system, built-in pages, themes, PDF viewer, and dedicated helper processes for rendering, networking, images, media, and GPU work.
 
-**Current status:** Beta (2026.52.0)
+**Current status:** Beta (2026.52.0) · **Alliancica True** source build available (2026-12-25)
 
 ## Features
 
@@ -27,12 +27,29 @@ Alliancica is a hybrid **C++/Rust** browser shipped as compiled Windows binaries
 - Rust crates present in the binaries include `tokio`, `rustls`, `serde_json`, `rayon`, `brotli`, `icu_calendar`, `zlib-rs`, and `jxl-rs`.
 - This repository distributes compiled binaries and license texts; the C++/Rust source code and build toolchains are not included.
 
+## Alliancica True (source build)
+
+**Alliancica True** is a fresh release build compiled from the open web-engine source tree (Rust + C++), published on **2026-12-25**.
+
+- **Source commit:** `f7bdcace96cae2afe35ea39265f250ccecab6304` — [view tree](https://github.com/LadybirdBrowser/ladybird/tree/f7bdcace96cae2afe35ea39265f250ccecab6304)
+- **Toolchain:** Clang-CL 22.1.8 + MSVC 14.44 (Visual Studio 2022 Build Tools), Windows SDK 10.0.26100, Rust 1.98.0, vcpkg libraries (Qt 6.11.3, Skia, ANGLE, ICU 78.3, FFmpeg, OpenSSL 3.6.5), CMake 4.5.1 + Ninja, Release build, portable x86-64 CPU baseline.
+- **Windows fix:** the network process trusts the bundled `bin\cacert.pem` (Mozilla root certificates) alongside the Windows certificate store.
+- **Verified:** local JavaScript page, HTTPS (`https://example.com/`), GUI launch, and Speedometer 3.1 + page-load benchmarks all pass.
+- **Portable ZIP:** `Alliancica-True-2026.52.0-win64-portable.zip` from the [v2026.52.0-true release](https://github.com/selfindiamasterpassport-commits/Alliancica/releases/tag/v2026.52.0-true) — extract anywhere and run `bin\ladybird.exe --profile-path "<folder>\Profile"` (process names remain as built).
+- **Size:** 227 MB extracted, 355 files (`bin\`, `share\`, `licenses\`).
+
 ## Benchmarks
 
 Measured on Windows 10 x86_64 (Intel Core i7-6700, NVIDIA GeForce G210) on 2026-12-25. Full methodology, raw data, and limitations: [BENCHMARKS.md](BENCHMARKS.md).
 
-- **Local page-load test (60 cold-cache loads per browser):** Alliancica had the fastest median First Contentful Paint at **68.9 ms** (Chrome 88.0 ms, Firefox 92.0 ms, Brave 100.0 ms). Median full load was **102.0 ms** — faster than Brave (106.9 ms) and Firefox (122.0 ms), but slower than Chrome (92.3 ms).
-- **Speedometer 3.1 (3 runs per browser, median):** Alliancica scored **6.50**, below Chrome (17.5), Brave (16.5), and Firefox (15.3).
+- **Local page-load test (60 cold-cache loads per browser):**
+  - Alliancica 2026.52.0 beta: **101.95 ms** full load, **68.90 ms** FCP, **88.45 ms** DCL.
+  - Alliancica True source build: **101.35 ms** full load, **73.15 ms** FCP, **88.15 ms** DCL — same performance level as the previous build.
+  - The fastest median FCP belongs to Alliancica (Chrome 88.0 ms, Firefox 92.0 ms, Brave 100.0 ms). Full load is faster than Brave (106.9 ms) and Firefox (122.0 ms), slower than Chrome (92.3 ms).
+- **Speedometer 3.1 (3 runs per browser, median):**
+  - Alliancica 2026.52.0 beta: **6.50** (6.90, 6.50, 6.40).
+  - Alliancica True source build: **6.55** (6.53, 6.65, 6.55) — within run-to-run variation of the previous build.
+  - Both remain below Chrome (17.5), Brave (16.5), and Firefox (15.3).
 
 Alliancica is not universally faster across workloads; see [BENCHMARKS.md](BENCHMARKS.md) for the scope of these results.
 
@@ -42,6 +59,7 @@ Grab the latest release from the [Releases page](https://github.com/selfindiamas
 
 - **Installer:** `Alliancica-Setup-2026.52.0-beta.exe` — installs Alliancica for the current user, creates a Start Menu shortcut (and an optional desktop shortcut), and includes an uninstaller.
 - **Portable ZIP:** `Alliancica-2026.52.0-beta-win64-portable.zip` — extract anywhere and run `bin\Alliancica.exe`.
+- **Alliancica True (source build, 2026-12-25):** `Alliancica-True-2026.52.0-win64-portable.zip` — portable folder with `bin\ladybird.exe`, `README.txt`, `BENCHMARK.txt`, and `licenses\`.
 
 ## Run
 
