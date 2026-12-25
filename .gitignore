@@ -3,3 +3,6 @@ Profile/
 *.lnk
 Thumbs.db
 .DS_Store
+
+# Local installer/release build artifacts
+dist/

@@ -18,6 +18,13 @@ Built for everyday browsing with a clean interface, flexible tab layouts, built-
 
 > Alliancica is beta software. Features may change, and some rough edges or crashes are expected.
 
+## Download and install
+
+Grab the latest release from the [Releases page](https://github.com/selfindiamasterpassport-commits/Alliancica/releases/latest):
+
+- **Installer:** `Alliancica-Setup-2026.52.0-beta.exe` — installs Alliancica for the current user, creates a Start Menu shortcut (and an optional desktop shortcut), and includes an uninstaller.
+- **Portable ZIP:** `Alliancica-2026.52.0-beta-win64-portable.zip` — extract anywhere and run `bin\Alliancica.exe`.
+
 ## Run
 
 ```powershell
