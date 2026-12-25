@@ -13,6 +13,10 @@
       "third_party": "vcpkg (Qt 6.11.3, Skia, ANGLE, ICU 78.3, FFmpeg, OpenSSL 3.6.5, ...)",
       "build_type": "Release (RelWithDebInfo), LADYBIRD_BASELINE_CPU_TARGET=ON, update check disabled",
       "windows_patch": "RequestServer trusts bin/cacert.pem alongside the Windows certificate store"
+    },
+    "branding_rebuild": {
+      "date": "2026-12-25",
+      "description": "Branding-only rebuild of the same engine source commit and toolchain. Alliancica branding throughout the UI (window titles, welcome/About pages, icons, menus, dialogs, default bookmarks, user agent), executables renamed to Alliancica.exe and allianca-*.exe, reported version 2026.52.0 Beta. Benchmark runs in this file were measured on the pre-branding development build (reported version 0.1.0) of the same source commit; engine code, compiler settings, and optimization level are unchanged."
     }
   },
   "environment": {

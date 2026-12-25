@@ -29,14 +29,14 @@ Alliancica is a hybrid **C++/Rust** browser shipped as compiled Windows binaries
 
 ## Alliancica True (source build)
 
-**Alliancica True** is a fresh release build compiled from the open web-engine source tree (Rust + C++), published on **2026-12-25**.
+**Alliancica True** is a fresh release build compiled from the open web-engine source tree (Rust + C++), published on **2026-12-25**, with Alliancica branding throughout the interface (window titles, welcome/About pages, icons, menus, dialogs, default bookmarks) and Alliancica-named processes (`Alliancica.exe`, `allianca-*.exe`). It reports version **2026.52.0 Beta**.
 
 - **Source commit:** `f7bdcace96cae2afe35ea39265f250ccecab6304` — [view tree](https://github.com/LadybirdBrowser/ladybird/tree/f7bdcace96cae2afe35ea39265f250ccecab6304)
 - **Toolchain:** Clang-CL 22.1.8 + MSVC 14.44 (Visual Studio 2022 Build Tools), Windows SDK 10.0.26100, Rust 1.98.0, vcpkg libraries (Qt 6.11.3, Skia, ANGLE, ICU 78.3, FFmpeg, OpenSSL 3.6.5), CMake 4.5.1 + Ninja, Release build, portable x86-64 CPU baseline.
 - **Windows fix:** the network process trusts the bundled `bin\cacert.pem` (Mozilla root certificates) alongside the Windows certificate store.
-- **Verified:** local JavaScript page, HTTPS (`https://example.com/`), GUI launch, and Speedometer 3.1 + page-load benchmarks all pass.
-- **Portable ZIP:** `Alliancica-True-2026.52.0-win64-portable.zip` from the [v2026.52.0-true release](https://github.com/selfindiamasterpassport-commits/Alliancica/releases/tag/v2026.52.0-true) — extract anywhere and run `bin\ladybird.exe --profile-path "<folder>\Profile"` (process names remain as built).
-- **Size:** 227 MB extracted, 355 files (`bin\`, `share\`, `licenses\`).
+- **Verified:** fresh first-run window title (`Welcome - Alliancica Beta`), branded about pages with no visible engine-brand text, local JavaScript page, HTTPS (`https://example.com/`), GUI launch, and Speedometer 3.1 + page-load benchmarks all pass.
+- **Portable ZIP:** `Alliancica-True-2026.52.0-win64-portable.zip` from the [v2026.52.0-true release](https://github.com/selfindiamasterpassport-commits/Alliancica/releases/tag/v2026.52.0-true) — extract anywhere and run `bin\Alliancica.exe --profile-path "<folder>\Profile"` (helper processes are `allianca-*.exe`). The release ZIP was refreshed with the branded build.
+- **Size:** 227 MB extracted, 345 files (`bin\`, `share\`, `licenses\`).
 
 ## Benchmarks
 
@@ -59,7 +59,7 @@ Grab the latest release from the [Releases page](https://github.com/selfindiamas
 
 - **Installer:** `Alliancica-Setup-2026.52.0-beta.exe` — installs Alliancica for the current user, creates a Start Menu shortcut (and an optional desktop shortcut), and includes an uninstaller.
 - **Portable ZIP:** `Alliancica-2026.52.0-beta-win64-portable.zip` — extract anywhere and run `bin\Alliancica.exe`.
-- **Alliancica True (source build, 2026-12-25):** `Alliancica-True-2026.52.0-win64-portable.zip` — portable folder with `bin\ladybird.exe`, `README.txt`, `BENCHMARK.txt`, and `licenses\`.
+- **Alliancica True (source build, 2026-12-25):** `Alliancica-True-2026.52.0-win64-portable.zip` — branded portable folder with `bin\Alliancica.exe` (`allianca-*.exe` helpers), `Alliancica.cmd`, `README.txt`, `BENCHMARK.txt`, and `licenses\`. This release is marked as the latest release.
 
 ## Run
 

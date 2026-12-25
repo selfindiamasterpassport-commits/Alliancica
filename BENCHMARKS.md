@@ -59,6 +59,8 @@ Synthetic page served from `127.0.0.1` with **25 ms simulated latency per reques
 
 **Alliancica True** is a fresh release build compiled from the engine source tree at commit `f7bdcace96cae2afe35ea39265f250ccecab6304` with Clang-CL 22.1.8, MSVC 14.44, Windows SDK 10.0.26100, Rust 1.98.0, and vcpkg third-party libraries (Qt 6.11.3, Skia, ANGLE, ICU 78.3, FFmpeg, OpenSSL 3.6.5), using CMake 4.5.1 + Ninja in a Release build with the portable x86-64 CPU baseline. Raw data: [alliancica_true_results.json](benchmarks/alliancica_true_results.json).
 
+The published build was subsequently rebuilt with Alliancica branding throughout the UI (window titles, welcome/About pages, icons, menus, dialogs, default bookmarks, user agent) and Alliancica-named executables (`Alliancica.exe` / `allianca-*.exe`), reporting version 2026.52.0 Beta. The engine code, compiler settings, and optimization level are unchanged; the benchmark runs below were measured on the pre-branding development build of the same source commit and toolchain.
+
 ### Speedometer 3.1
 
 | Build | Run 1 | Run 2 | Run 3 | Median |

@@ -26,7 +26,8 @@ Alliancica True (source build, 2026-12-25):
   (Qt 6.11.3, Skia, ANGLE, ICU 78.3, FFmpeg, OpenSSL 3.6.5), CMake 4.5.1 + Ninja, Release, portable x86-64 baseline
   Benchmarks: Speedometer 3.1 median 6.55 (previous build 6.50); local page load median 101.35 ms
   (previous 101.95 ms), FCP 73.15 ms, DCL 88.15 ms -- speed maintained at the same level
-  Portable ZIP: Alliancica-True-2026.52.0-win64-portable.zip (run bin\ladybird.exe --profile-path "<folder>\Profile")
+  UI branded throughout as Alliancica; version 2026.52.0 Beta; executables Alliancica.exe / allianca-*.exe
+  Portable ZIP: Alliancica-True-2026.52.0-win64-portable.zip (run bin\Alliancica.exe --profile-path "<folder>\Profile")
 
 Benchmarks:
   See BENCHMARKS.md for Speedometer 3.1 and local page-load comparisons against
