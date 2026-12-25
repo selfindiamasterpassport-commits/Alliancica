@@ -13,6 +13,13 @@ Features:
   * Bookmarks, history, downloads, session restore, new-tab page, PDF viewer, extensions
   * Separate self-contained profiles via --profile-path
 
+Under the hood:
+  * Hybrid C++/Rust browser shipped as compiled Windows binaries
+  * C++ core browser, interface, and engine libraries
+  * Rust components in the web-engine libraries, networking (Tokio), WebRTC (rustls/DTLS),
+    image decoding (jxl-rs), and several helper processes
+  * Source code and build toolchains are not included in this distribution
+
 Status: Beta (2026.52.0). Some rough edges or crashes are expected.
 
 Date:      2026-12-23

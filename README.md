@@ -18,6 +18,15 @@ Built for everyday browsing with a clean interface, flexible tab layouts, built-
 
 > Alliancica is beta software. Features may change, and some rough edges or crashes are expected.
 
+## Built with C++ and Rust
+
+Alliancica is a hybrid **C++/Rust** browser shipped as compiled Windows binaries.
+
+- **C++** powers the core browser, interface, and engine libraries in `bin\`.
+- **Rust** is compiled into the shipped binaries for memory-safe systems components, including the web-engine libraries (`lagom-web.dll`, `lagom-webview.dll`), networking (`allianca-net.exe`), WebRTC (`allianca-webrtc.exe`), image decoding (`lagom-imagedecoders.dll` with `jxl-rs` for JPEG XL), and several helper processes.
+- Rust crates present in the binaries include `tokio`, `rustls`, `serde_json`, `rayon`, `brotli`, `icu_calendar`, `zlib-rs`, and `jxl-rs`.
+- This repository distributes compiled binaries and license texts; the C++/Rust source code and build toolchains are not included.
+
 ## Download and install
 
 Grab the latest release from the [Releases page](https://github.com/selfindiamasterpassport-commits/Alliancica/releases/latest):
