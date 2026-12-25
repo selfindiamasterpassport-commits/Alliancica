@@ -194,7 +194,7 @@
         </div>
         <div class="name">
             <h1 id="browser-name">Alliancica</h1>
-            <span class="badge" id="release-stage" hidden></span>
+            <span class="badge" id="release-stage">Beta</span>
         </div>
         <p class="tagline">A truly independent web browser.</p>
         <div class="details">
@@ -232,15 +232,15 @@
             function renderVersionInfo(versionInfo) {
                 document.title = "About Alliancica";
                 document.querySelector("#browser-name").innerText = "Alliancica";
-                document.querySelector("#release-stage").textContent = "";
-                document.querySelector("#release-stage").hidden = true;
+                document.querySelector("#release-stage").textContent = "Beta";
+                document.querySelector("#release-stage").hidden = false;
                 document.querySelector("#browser-version").innerText = versionInfo.browserVersion;
                 document.querySelector("#browser-commit").innerText = `from ${versionInfo.browserCommit.slice(0, 10)}`;
                 document.querySelector("#platform").innerText = `${versionInfo.platformName}, ${versionInfo.arch}`;
 
                 // What is copied includes the details a bug report needs beyond what the page shows.
                 detailsText = [
-                    `Alliancica ${versionInfo.browserVersion} (${versionInfo.browserCommit})`,
+                    `Alliancica ${versionInfo.browserVersion} Beta (${versionInfo.browserCommit})`,
                     `Platform: ${versionInfo.platformName}, ${versionInfo.arch}`,
                     `User agent: ${navigator.userAgent}`,
                     `Command line: ${versionInfo.commandLine}`,

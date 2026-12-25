@@ -1,10 +1,22 @@
 # Alliancica
 
-Alliancica is a standalone web browser for Windows x86_64, developed by **Kaushik S God Developer**.
+**Alliancica** is a standalone web browser for Windows x86_64, developed by **Kaushik S God Developer**.
 
-Custom-built with its own name, logo, icons, built-in pages, and separate profile support.
+Built for everyday browsing with a clean interface, flexible tab layouts, built-in privacy controls, and a customizable look. Alliancica ships as a self-contained application with its own profile system, built-in pages, themes, PDF viewer, and dedicated helper processes for rendering, networking, images, media, and GPU work.
 
-This is alpha software: expect crashes and missing features.
+**Current status:** Beta (2026.52.0)
+
+## Features
+
+- **Modern multi-process browsing** — separate processes handle the interface, web content, networking, image decoding, media, and GPU rendering for stability and responsiveness.
+- **Flexible tab layouts** — keep tabs on top, use a vertical tab bar, or move everything into a sidebar.
+- **Built-in privacy and content controls** — content blocking, cookie and site-data controls, permission management, and configurable security settings.
+- **Personalization** — multiple built-in color themes, light/dark support, custom search engines, and search suggestions.
+- **Everyday browser tools** — bookmarks, history, downloads, session restore, new-tab page, built-in PDF viewer, and extension support.
+- **Self-contained profiles** — each profile keeps its own settings, history, bookmarks, cache, and sessions; run a separate profile with `--profile-path`.
+- **Custom identity** — Alliancica logo, icons, themes, built-in pages, and user-agent.
+
+> Alliancica is beta software. Features may change, and some rough edges or crashes are expected.
 
 ## Run
 
@@ -20,18 +32,19 @@ bin\Alliancica.exe --profile-path "C:\Users\Self India Workspace\Desktop\Allianc
 
 ## Contents
 
-- `bin\` — main executable and helper processes
-- `share\` — built-in pages, themes, icons, and resources
+- `bin\` — main executable, helper processes, and runtime libraries
+- `share\` — built-in pages, themes, icons, fonts, and resources
 - `licenses\` — license texts for bundled third-party software
 - `Alliancica-512.png` / `Alliancica.ico` — application logo and icon
 
-## Version
+## System
 
-2026.52.0 alpha — Windows x86_64
+- Platform: Windows x86_64
+- Version: 2026.52.0 beta
 
 ## Developer
 
-Kaushik S God Developer
+**Kaushik S God Developer**
 
 ## Licensing
 
