@@ -20,6 +20,10 @@ Under the hood:
     image decoding (jxl-rs), and several helper processes
   * Source code and build toolchains are not included in this distribution
 
+Benchmarks:
+  See BENCHMARKS.md for Speedometer 3.1 and local page-load comparisons against
+  Chrome, Brave, and Firefox.
+
 Status: Beta (2026.52.0). Some rough edges or crashes are expected.
 
 Date:      2026-12-23

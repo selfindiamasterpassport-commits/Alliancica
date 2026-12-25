@@ -27,6 +27,15 @@ Alliancica is a hybrid **C++/Rust** browser shipped as compiled Windows binaries
 - Rust crates present in the binaries include `tokio`, `rustls`, `serde_json`, `rayon`, `brotli`, `icu_calendar`, `zlib-rs`, and `jxl-rs`.
 - This repository distributes compiled binaries and license texts; the C++/Rust source code and build toolchains are not included.
 
+## Benchmarks
+
+Measured on Windows 10 x86_64 (Intel Core i7-6700, NVIDIA GeForce G210) on 2026-12-25. Full methodology, raw data, and limitations: [BENCHMARKS.md](BENCHMARKS.md).
+
+- **Local page-load test (60 cold-cache loads per browser):** Alliancica had the fastest median First Contentful Paint at **68.9 ms** (Chrome 88.0 ms, Firefox 92.0 ms, Brave 100.0 ms). Median full load was **102.0 ms** — faster than Brave (106.9 ms) and Firefox (122.0 ms), but slower than Chrome (92.3 ms).
+- **Speedometer 3.1 (3 runs per browser, median):** Alliancica scored **6.50**, below Chrome (17.5), Brave (16.5), and Firefox (15.3).
+
+Alliancica is not universally faster across workloads; see [BENCHMARKS.md](BENCHMARKS.md) for the scope of these results.
+
 ## Download and install
 
 Grab the latest release from the [Releases page](https://github.com/selfindiamasterpassport-commits/Alliancica/releases/latest):

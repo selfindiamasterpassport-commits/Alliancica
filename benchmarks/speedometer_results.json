@@ -1,0 +1,89 @@
+{
+  "benchmark": "Speedometer 3.1",
+  "url": "https://browserbench.org/Speedometer3.1/",
+  "date": "2026-12-25",
+  "environment": {
+    "date": "2026-12-25",
+    "os": "Windows 10 Pro (build 19042), x86_64",
+    "cpu": "Intel Core i7-6700 @ 3.40 GHz (4 cores / 8 threads)",
+    "gpu": "NVIDIA GeForce G210, driver 21.21.13.4201",
+    "display": "1600x900 @ 60 Hz",
+    "power_plan": "Ultimate Performance",
+    "browsers": {
+      "Alliancica": "2026.52.0 beta",
+      "Chrome": "159.0.8154.113",
+      "Brave": "159.1.101.68",
+      "Firefox": "162.0.2"
+    }
+  },
+  "method": {
+    "runs_per_browser": 3,
+    "aggregate": "median of run scores",
+    "profile": "fresh temporary profile per run",
+    "settings": "default benchmark settings (10 iterations); ?startAutomatically",
+    "notes": "One initial Firefox launch was excluded because the first-run Terms of Use modal was open; first-run UI was disabled for measured Firefox runs."
+  },
+  "results": {
+    "Alliancica": {
+      "scores": [
+        6.9,
+        6.5,
+        6.4
+      ],
+      "uncertainty": [
+        0.062,
+        0.28,
+        0.18
+      ],
+      "median": 6.5,
+      "min": 6.4,
+      "max": 6.9
+    },
+    "Chrome": {
+      "scores": [
+        17.9,
+        17.5,
+        16.8
+      ],
+      "uncertainty": [
+        0.97,
+        1.0,
+        1.1
+      ],
+      "median": 17.5,
+      "min": 16.8,
+      "max": 17.9
+    },
+    "Brave": {
+      "scores": [
+        16.9,
+        16.5,
+        16.0
+      ],
+      "uncertainty": [
+        0.91,
+        0.97,
+        0.91
+      ],
+      "median": 16.5,
+      "min": 16.0,
+      "max": 16.9
+    },
+    "Firefox": {
+      "scores": [
+        15.3,
+        15.5,
+        13.9
+      ],
+      "uncertainty": [
+        0.85,
+        0.74,
+        0.66
+      ],
+      "median": 15.3,
+      "min": 13.9,
+      "max": 15.5
+    }
+  },
+  "higher_is_better": true
+}
