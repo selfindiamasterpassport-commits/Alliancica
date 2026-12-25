@@ -1,0 +1,5 @@
+# Local browser profile, cache, sessions, and crash data (personal)
+Profile/
+*.lnk
+Thumbs.db
+.DS_Store

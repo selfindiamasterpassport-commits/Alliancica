@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="color-scheme" content="light dark" />
+        <title>About Alliancica</title>
+        <link rel="icon" type="image/svg+xml" href="resource://icons/16x16/page-info.svg" />
+        <link rel="stylesheet" type="text/css" href="resource://allianca/allianca.css" />
+        <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                min-height: 100vh;
+                box-sizing: border-box;
+                padding: 100px 24px 26px;
+            }
+
+            .logomark {
+                position: relative;
+                width: 168px;
+                height: 168px;
+            }
+
+            .logomark > svg {
+                position: relative;
+                display: block;
+                width: 100%;
+                height: 100%;
+                overflow: visible;
+            }
+
+            .logomark .reveal path {
+                fill: none;
+                stroke: white;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .logomark .crossings path {
+                fill: none;
+            }
+
+            .logomark .for-dark-scheme {
+                display: none;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                .logomark .for-dark-scheme {
+                    display: inline;
+                }
+
+                .logomark .for-light-scheme {
+                    display: none;
+                }
+            }
+
+            .logomark canvas {
+                position: absolute;
+                inset: -48px;
+                width: calc(100% + 96px);
+                height: calc(100% + 96px);
+                pointer-events: none;
+            }
+
+            .logomark .glow {
+                filter: blur(9px);
+            }
+
+            .logomark .core {
+                filter: blur(0.7px);
+            }
+
+            .name {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-top: 26px;
+            }
+
+            h1 {
+                font-size: 40px;
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                line-height: 1;
+            }
+
+            .badge {
+                margin-top: 2px;
+                font-size: 12px;
+                font-weight: 600;
+                padding: 3px 8px;
+                border-radius: 6px;
+                color: var(--badge-text);
+                background: var(--badge-background);
+            }
+
+            .tagline {
+                margin-top: 10px;
+                font-size: 15px;
+                color: var(--muted);
+            }
+
+            .details {
+                width: 100%;
+                max-width: 460px;
+                margin-top: 30px;
+                padding: 14px 16px 14px 18px;
+                box-sizing: border-box;
+                border-radius: 8px;
+                background: var(--page);
+                box-shadow: inset 0 0 0 1px var(--separator);
+            }
+
+            .summary {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .details dl {
+                flex: 1;
+                display: grid;
+                grid-template-columns: 96px minmax(0, 1fr);
+                row-gap: 8px;
+                font-size: 13px;
+                line-height: 1.4;
+            }
+
+            .details dt {
+                color: var(--muted);
+            }
+
+            .details dd {
+                overflow-wrap: anywhere;
+            }
+
+            .links {
+                display: flex;
+                gap: 16px;
+                margin-top: 14px;
+                padding-top: 12px;
+                border-top: 1px solid var(--separator);
+                font-size: 13px;
+            }
+
+            .links a {
+                color: var(--link);
+                text-decoration: none;
+            }
+
+            .links a:hover {
+                text-decoration: underline;
+            }
+
+            .copy {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                height: 28px;
+                padding: 0 10px;
+                border: none;
+                border-radius: 7px;
+                font: inherit;
+                font-size: 13px;
+                color: var(--text);
+                background: var(--control);
+                cursor: pointer;
+            }
+
+            .copy:hover {
+                background: var(--control-hover);
+            }
+
+            .copy:active {
+                background: var(--control-pressed);
+            }
+
+            .copy svg {
+                width: 12px;
+                height: 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="logomark" id="logomark">
+            <img
+                src="resource://allianca/about-pages/logomark-dark.svg"
+                width="168"
+                height="168"
+                alt="Alliancica logo"
+                style="display: block; width: 100%; height: 100%; border-radius: 34px;"
+            />
+        </div>
+        <div class="name">
+            <h1 id="browser-name">Alliancica</h1>
+            <span class="badge" id="release-stage" hidden></span>
+        </div>
+        <p class="tagline">A truly independent web browser.</p>
+        <div class="details">
+            <div class="summary">
+                <dl>
+                    <dt>Version</dt>
+                    <dd id="browser-version"></dd>
+                    <dt>Built</dt>
+                    <dd id="browser-commit"></dd>
+                    <dt>Platform</dt>
+                    <dd id="platform"></dd>
+                </dl>
+                <button class="copy" id="copy" type="button">
+                    <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M5.5 5.5h7v8h-7zM3.5 10.5v-8h7" />
+                    </svg>
+                    Copy
+                </button>
+            </div>
+            <div class="links">
+                <a href="about:licenses" target="_blank">Licenses</a>
+            </div>
+        </div>
+        <script type="module">
+            const copyButton = document.querySelector("#copy");
+            let detailsText = "";
+
+            function renderVersionInfo(versionInfo) {
+                document.title = "About Alliancica";
+                document.querySelector("#browser-name").innerText = "Alliancica";
+                document.querySelector("#release-stage").textContent = "";
+                document.querySelector("#release-stage").hidden = true;
+                document.querySelector("#browser-version").innerText = versionInfo.browserVersion;
+                document.querySelector("#browser-commit").innerText = `from ${versionInfo.browserCommit.slice(0, 10)}`;
+                document.querySelector("#platform").innerText = `${versionInfo.platformName}, ${versionInfo.arch}`;
+
+                // What is copied includes the details a bug report needs beyond what the page shows.
+                detailsText = [
+                    `Alliancica ${versionInfo.browserVersion} (${versionInfo.browserCommit})`,
+                    `Platform: ${versionInfo.platformName}, ${versionInfo.arch}`,
+                    `User agent: ${navigator.userAgent}`,
+                    `Command line: ${versionInfo.commandLine}`,
+                    `Executable path: ${versionInfo.executablePath}`,
+                ].join("\n");
+            }
+
+            copyButton.addEventListener("click", () => {
+                navigator.clipboard.writeText(detailsText);
+            });
+
+            document.addEventListener("WebUILoaded", () => {
+                allianca.sendMessage("loadVersionInfo");
+            });
+
+            document.addEventListener("WebUIMessage", event => {
+                if (event.detail.name === "renderVersionInfo") {
+                    renderVersionInfo(event.detail.data);
+                }
+            });
+        </script>
+    </body>
+</html>
